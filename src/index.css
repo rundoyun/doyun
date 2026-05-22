@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Sora:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-brand-cyan: #00dbe9;
+  --color-brand-magenta: #fe00fe;
+  --color-brand-lime: #c3f400;
+  --color-brand-dark: #0e0e12;
+  --color-brand-slate: #131317;
+  --color-brand-slate-high: #2a292e;
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(19, 19, 23, 0.65);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 219, 233, 0.25);
+    box-shadow: inset 0 0 20px rgba(0, 219, 233, 0.05);
+  }
+  
+  .glass-panel-magenta {
+    background: rgba(19, 19, 23, 0.65);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(254, 0, 254, 0.25);
+    box-shadow: inset 0 0 20px rgba(254, 0, 254, 0.05);
+  }
+
+  .neon-glow-cyan {
+    box-shadow: 0 0 15px rgba(0, 219, 233, 0.4), inset 0 0 6px rgba(0, 219, 233, 0.2);
+  }
+  
+  .neon-glow-magenta {
+    box-shadow: 0 0 15px rgba(254, 0, 254, 0.4), inset 0 0 6px rgba(254, 0, 254, 0.2);
+  }
+
+  .neon-glow-lime {
+    box-shadow: 0 0 15px rgba(195, 244, 0, 0.4), inset 0 0 6px rgba(195, 244, 0, 0.2);
+  }
+
+  .scanline {
+    background: linear-gradient(to bottom, transparent 50%, rgba(0, 219, 233, 0.04) 50%);
+    background-size: 100% 4px;
+  }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); text-shadow: -2px 0 #fe00fe, 2px 0 #00dbe9; }
+  15% { transform: translate(-2px, 1px); text-shadow: -3px 0 #fe00fe, 2px 0 #00dbe9; }
+  30% { transform: translate(1px, -2px); text-shadow: 2px 0 #fe00fe, -2px 0 #00dbe9; }
+  45% { transform: translate(-1px, 2px); text-shadow: -2px 0 #fe00fe, 3px 0 #00dbe9; }
+  60% { transform: translate(2px, -1px); text-shadow: 3px 0 #fe00fe, -1px 0 #00dbe9; }
+  75% { transform: translate(-2px, -2px); text-shadow: 2px 0 #fe00fe, -3px 0 #00dbe9; }
+  90% { transform: translate(1px, 2px); text-shadow: -3px 0 #fe00fe, 2px 0 #00dbe9; }
+  100% { transform: translate(0); text-shadow: -2px 0 #fe00fe, 2px 0 #00dbe9; }
+}
+
+.glitch-text {
+  animation: glitch 0.35s cubic-bezier(.25,.46,.45,.94) both infinite;
+}
+
+/* Custom slider style */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #c3f400;
+  cursor: pointer;
+  box-shadow: 0 0 8px #c3f400;
+  transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+
+/* Hide scrollbars for absolute clean arcade feel */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(14, 14, 18, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 219, 233, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 219, 233, 0.8);
+}
